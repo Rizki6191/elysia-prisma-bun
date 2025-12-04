@@ -1,15 +1,28 @@
-# Elysia with Bun runtime
+# Elysia + Bun + Prisma 7 + PostgreSQL Template
 
-## Getting Started
-To get started with this template, simply paste this command into your terminal:
-```bash
-bun create elysia ./elysia-example
-```
+Template:
+- ElysiaJS
+- Bun runtime (1.3+)
+- Prisma 7 + @prisma/adapter-pg
+- Swagger UI
 
-## Development
-To start the development server run:
+## Quick Start
+
 ```bash
+# 1. Clone repo
+git clone https://github.com/namarepo/elysia-prisma-bun.git
+cd elysia-prisma-bun
+
+# 2. Install dependencies
+bun install
+
+# 3. Setup .env
+mv .env.example .env
+# Edit .env → DATABASE_URL
+
+# 4. Migrate & generate
+bunx prisma migrate dev --name init
+bunx prisma generate
+
+# 5. Jalankan
 bun run dev
-```
-
-Open http://localhost:3000/ with your browser to see the result.
